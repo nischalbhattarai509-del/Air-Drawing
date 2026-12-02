@@ -1,8 +1,9 @@
-import cv
-cam = cv2.videocapture(0)
+import cv2
+cam = cv2.videoCapture(0)
 
-while true:
+while True:
     ok, frame = cam.read()
+    
     if not ok:
         break
 
@@ -10,5 +11,6 @@ while true:
 
     if cv2.waitKey(1) & 0xFF == ord("q"):#wait 1 milli sec, check if "q" was pressed
         break
-    cam release()
-    cv2 distroyAllWindows() #close the window
+    
+    cam.release()
+    cv2.distroyAllWindows() #close the windows
